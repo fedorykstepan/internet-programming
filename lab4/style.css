@@ -6,3 +6,6 @@ input[type="submit"], input[type="reset"] { padding: 6px 14px; cursor: pointer; 
 #result table { border-collapse: collapse; }
 #result td, #result th { border: 1px solid #999; padding: 4px 8px; text-align: left; }
 footer { margin: 24px 0; font-size: 14px; }
+/* Поля не виходять за межі екрана на телефонах */
+fieldset { min-width: 0; }
+textarea, input, select { max-width: 100%; box-sizing: border-box; }
