@@ -68,13 +68,13 @@ try {
   console.log('Помилка:', error.name + ': ' + error.message);
 }
 
-// Object.freeze робить об'єкт незмінним (у нестрогому режимі зміни ігноруються без помилки)
-const frozenPerson = Object.freeze({ name: "John", age: 30 });
-frozenPerson.age = 40;      // ігнорується
-frozenPerson.city = "Lviv"; // ігнорується
-delete frozenPerson.name;   // ігнорується
-console.log(frozenPerson);                   // {name: 'John', age: 30}
-console.log(Object.isFrozen(frozenPerson));  // true
+// Object.freeze робить об'єкт person незмінним (у нестрогому режимі зміни ігноруються без помилки)
+Object.freeze(person);
+person.age = 40;            // ігнорується
+person.country = "Ukraine"; // ігнорується
+delete person.name;         // ігнорується
+console.log(person);                   // {name: 'John', age: 31, city: 'New York'} — без змін
+console.log(Object.isFrozen(person));  // true
 
 // ---------------- Завдання 5: checkType ----------------
 console.log('--- Завдання 5 ---');
