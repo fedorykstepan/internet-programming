@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Підписка — Global Adventures Blog</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Підписка</h1>
+    <p>Будьте першими, хто дізнається про наші нові подорожі.</p>
+  </header>
+  <nav aria-label="Головне меню">
+    <ul>
+      <li><a href="index.html">Головна</a></li>
+      <li><a href="lviv.html">Львів</a></li>
+      <li><a href="vienna.html">Відень</a></li>
+      <li><a href="barcelona.html">Барселона</a></li>
+      <li><a href="gallery.html">Галерея</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+      <li><a href="subscribe.html">Підписка</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Підписка на новини блогу</h2>
+      <p>Отримуйте повідомлення про нові розповіді та фотографії на електронну пошту.</p>
+      <form action="#" method="post" class="js-form" data-message="Ви підписалися на розсилку блогу!">
+        <label for="sub-email">Електронна пошта</label>
+        <input type="email" id="sub-email" name="email" placeholder="name@example.com" required>
+        <p><input type="checkbox" id="agree" name="agree" required>
+          <label for="agree" class="inline">Погоджуюся отримувати розсилку блогу</label></p>
+        <button type="submit">Підписатися</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <nav aria-label="Корисні посилання">
+        <ul>
+          <li><a href="#">Про нас</a></li>
+          <li><a href="#">Політика конфіденційності</a></li>
+          <li><a href="#">Умови використання</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="social-media">
+      <a href="#"><img src="img/faceblock.svg" alt="Faceblock" width="32" height="32"></a>
+      <a href="#"><img src="img/tweety.svg" alt="Tweety" width="32" height="32"></a>
+      <a href="#"><img src="img/instadrama.svg" alt="Instadrama" width="32" height="32"></a>
+    </div>
+    <p>Напишіть нам: <a href="contact.html">сторінка контактів</a></p>
+    <p>© 2026 Stepan Adventures Blog</p>
+  </footer>
+</body>
+</html>
