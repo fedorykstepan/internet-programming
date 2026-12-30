@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Координати: © учасники OpenStreetMap (ODbL), отримано через сервіс Nominatim -->
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Університети та коледжі Львова</name>
+    <Folder>
+      <name>Університети</name>
+      <Placemark><name>Львівський національний університет імені Івана Франка</name><Point><coordinates>24.022288,49.840216</coordinates></Point></Placemark>
+      <Placemark><name>Національний університет «Львівська політехніка»</name><Point><coordinates>24.016337,49.834673</coordinates></Point></Placemark>
+      <Placemark><name>Львівський національний медичний університет імені Данила Галицького</name><Point><coordinates>24.049168,49.836245</coordinates></Point></Placemark>
+      <Placemark><name>Український католицький університет</name><Point><coordinates>24.037525,49.823099</coordinates></Point></Placemark>
+      <Placemark><name>Львівська національна академія мистецтв</name><Point><coordinates>24.039089,49.825317</coordinates></Point></Placemark>
+    </Folder>
+    <Folder>
+      <name>Коледжі</name>
+      <Placemark><name>Львівський музичний коледж</name><Point><coordinates>24.019982,49.835172</coordinates></Point></Placemark>
+      <Placemark><name>Львівський коледж транспортної інфраструктури</name><Point><coordinates>24.037776,49.824912</coordinates></Point></Placemark>
+      <Placemark><name>Львівський коледж ДУІКТ</name><Point><coordinates>24.006424,49.810630</coordinates></Point></Placemark>
+      <Placemark><name>Львівський коледж будівництва, архітектури та дизайну</name><Point><coordinates>24.036155,49.838207</coordinates></Point></Placemark>
+      <Placemark><name>Львівський техніко-економічний коледж НУ «Львівська політехніка»</name><Point><coordinates>24.079516,49.815931</coordinates></Point></Placemark>
+    </Folder>
+  </Document>
+</kml>
