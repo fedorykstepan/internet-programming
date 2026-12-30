@@ -2,3 +2,7 @@
 [build]
   publish = "."
   command = ""
+
+# Не переписувати посилання в HTML (lab1/index.html → /lab1/): сайт віддає файли такими, як у репозиторії.
+[build.processing.html]
+  pretty_urls = false
