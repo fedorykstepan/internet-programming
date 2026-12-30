@@ -1,0 +1,274 @@
+// ЛР8. SCSS-версія стилів ЛР7: змінні, вкладеність, мапа брейкпоінтів, міксини.
+// Компіляція: sass --watch scss:css
+
+// Вбудовані модулі Sass (сучасна заміна глобальних map-has-key, map-get, lighten)
+@use 'sass:map';
+@use 'sass:color';
+
+// ---------- Змінні ----------
+$primary-color: #2e3192;     // основний синій колір header
+$secondary-color: #252775;   // темніший синій
+$accent-color: #0076a8;      // колір заголовків новин
+$text-color: #333333;
+$light-bg: #f6f6f6;
+$gray: #757575;
+$white: #ffffff;
+
+$font-main: "Roboto", Arial, sans-serif;
+$font-condensed: "Roboto Condensed", Arial, sans-serif;
+
+$font-size-base: 16px;
+$font-size-small: 13px;
+$font-size-card-title: 18px;
+$font-size-section-title: 28px;
+$font-size-hero-mobile: 22px;
+$font-size-hero-tablet: 40px;
+$font-size-hero-desktop: 50px;
+$font-size-shortcut: 15px;
+$font-size-shortcut-desktop: 21px;
+
+$gap: 30px;
+
+// ---------- Мапа брейкпоінтів і міксина ----------
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// Міксина для плавних переходів
+@mixin smooth($props...) {
+  transition-property: $props;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+// ---------- Загальні стилі ----------
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: $font-main;
+  font-size: $font-size-base;
+  line-height: 1.43;
+  color: $text-color;
+}
+
+a { color: inherit; }
+
+.back {
+  margin: 0;
+  padding: 8px 15px;
+  font-size: 14px;
+}
+
+// ---------- Header ----------
+#hero_container {
+  display: flex;
+  flex-direction: column;
+  background-color: $primary-color;
+  font-family: $font-condensed;
+
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 220px;
+    background: $primary-color url("../img/hero.jpg") no-repeat center top;
+    background-size: cover;
+
+    @include respond-to(tablet) { min-height: 400px; }
+    @include respond-to(desktop) { min-height: 550px; }
+
+    &__shadow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 55%;
+      background-image: linear-gradient(rgba($primary-color, 0), $primary-color);
+    }
+
+    &__title {
+      position: relative;
+      max-width: 1170px;
+      margin: 0;
+      padding: 0 15px 20px;
+      font-size: $font-size-hero-mobile;
+      font-weight: 500;
+      line-height: 1.1;
+      text-align: center;
+      animation: slide-up 0.8s ease-out;
+
+      @include respond-to(mobile) { font-size: 30px; }
+      @include respond-to(tablet) { font-size: $font-size-hero-tablet; padding-bottom: 40px; }
+      @include respond-to(desktop) { font-size: $font-size-hero-desktop; padding-bottom: 50px; }
+
+      a {
+        color: $white;
+        text-decoration: none;
+
+        &:hover { text-decoration: underline; }
+      }
+    }
+  }
+
+  .shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba($white, 0.4);
+  }
+
+  .shortcut {
+    display: flex;
+    flex: 1 1 50%;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 90px;
+    padding: 10px 15px;
+    color: $white;
+    font-size: $font-size-shortcut;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    @include smooth(background-color);
+
+    &:nth-child(4n+2),
+    &:nth-child(4n+3) { background-color: $secondary-color; }
+
+    &:hover { background-color: color.adjust($primary-color, $lightness: 12%); }
+
+    @include respond-to(tablet) {
+      flex-basis: 25%;
+      min-height: 110px;
+    }
+
+    @include respond-to(desktop) {
+      min-height: 134px;
+      font-size: $font-size-shortcut-desktop;
+    }
+  }
+}
+
+// ---------- Новини ----------
+.main-container {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.news {
+  &__title {
+    margin: $gap 0;
+    font-family: $font-condensed;
+    font-size: $font-size-section-title;
+    font-weight: 400;
+    text-align: center;
+
+    a {
+      color: $accent-color;
+      text-decoration: none;
+      border-bottom: 2px solid $accent-color;
+    }
+  }
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap;
+  margin-bottom: $gap;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.news-card {
+  background-color: $light-bg;
+  animation: fade-in 0.6s ease-out both;
+  @include smooth(transform, box-shadow);
+
+  @for $i from 2 through 4 {
+    &:nth-child(#{$i}) { animation-delay: ($i - 1) * 0.1s; }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+
+    .news-card__image img { transform: scale(1.05); }
+  }
+
+  a {
+    display: block;
+    text-decoration: none;
+  }
+
+  &__image {
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: -12px;
+      border-bottom: 2px solid $gray;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  time {
+    position: relative;
+    margin-left: 15px;
+    padding: 5px 7px;
+    background-color: $gray;
+    color: $white;
+    font-family: $font-condensed;
+    font-size: $font-size-small;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 20px 0 0;
+    padding: 0 15px 15px;
+    color: $accent-color;
+    font-size: $font-size-card-title;
+    font-weight: 700;
+    line-height: 21px;
+  }
+}
+
+.footer {
+  padding: 15px;
+  background-color: $secondary-color;
+  color: $white;
+  font-size: $font-size-small;
+  text-align: center;
+}
+
+// ---------- Анімації ----------
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
