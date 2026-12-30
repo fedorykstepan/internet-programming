@@ -1,0 +1,21 @@
+/* Прості стилі сторінки-меню (ЛР2) */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f5f6f8;
+  line-height: 1.5;
+}
+header, footer {
+  background: #1f3b63;
+  color: #fff;
+  padding: 16px 24px;
+}
+header h1 { margin: 0; }
+header p { margin: 4px 0 0; }
+nav { background: #fff; padding: 8px 24px; border-bottom: 1px solid #d0d4da; }
+nav a { color: #1f3b63; }
+main { display: flex; gap: 24px; padding: 16px 24px; }
+article { flex: 3; }
+aside { flex: 1; background: #fff; padding: 8px 16px; border: 1px solid #d0d4da; }
+footer p { margin: 0; }
