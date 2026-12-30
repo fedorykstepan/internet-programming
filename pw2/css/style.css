@@ -1,0 +1,161 @@
+/* ПР2. Верстка лендінгу Home (варіант 1) за макетом Landing Page UI Kit.
+   Типографіка: Poppins; Headline 80/90 SemiBold, Body 18/32 Regular,
+   Secondary Titles 50/60 SemiBold, Secondary Body 18/32 і 24/40 SemiBold. */
+
+/* Скидання стилів */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text: #2b2b2b;
+  --gray: #8a8a8a;
+  --hero-bg: #f7f5ff;
+  --yellow: #f8d16b;
+  --blue: #2f6bff;
+  --features-bg: #ffffff;
+  --about-bg: #fff8e6;
+}
+
+body {
+  /* Poppins не містить кирилиці, тому українські літери беруться з подібного шрифту Montserrat */
+  font-family: "Poppins", "Montserrat", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--text);
+}
+
+a { color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+/* Кнопки */
+.button {
+  display: inline-block;
+  padding: 12px 40px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); }
+.button--yellow { background-color: var(--yellow); color: var(--text); }
+.button--blue { background-color: var(--blue); color: #fff; padding: 6px 22px; }
+
+/* Header (Top Bar) */
+.header { background-color: #fff; }
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 96px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+}
+.nav ul { display: flex; gap: 40px; }
+.nav a { text-decoration: none; font-size: 16px; }
+.nav a:hover { color: var(--blue); }
+
+/* Hero: Auto Layout з вирівнюванням top-left і gap 41px */
+.hero { background-color: var(--hero-bg); }
+.hero__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 41px;
+  max-width: 466px;
+}
+.hero__title {
+  font-size: 80px;
+  line-height: 90px;
+  font-weight: 600;
+}
+.hero__text {
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--gray);
+}
+.hero__image {
+  width: 480px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(43, 43, 43, 0.12);
+}
+
+/* Features */
+.section-title {
+  font-size: 50px;
+  line-height: 60px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 48px;
+}
+.features { padding: 100px 0; background-color: var(--features-bg); }
+.features__list {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card h3 { font-size: 24px; line-height: 40px; font-weight: 600; }
+.card p { color: var(--gray); }
+
+/* About / Let's talk */
+.about {
+  padding: 100px 0;
+  background-color: var(--about-bg);
+  text-align: center;
+}
+.about__text { max-width: 640px; margin: 0 auto 41px; color: var(--gray); }
+
+/* Footer */
+.footer { padding: 40px 0; font-size: 14px; line-height: 24px; }
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer__links { display: flex; gap: 24px; }
+
+/* Мобільна версія (макет Home 360px) */
+@media (max-width: 900px) {
+  .container { padding: 0 20px; }
+  .nav { display: none; }
+  .hero__inner { flex-direction: column; padding-top: 40px; padding-bottom: 40px; }
+  .hero__title { font-size: 40px; line-height: 48px; }
+  .hero__content { gap: 24px; }
+  .section-title { font-size: 32px; line-height: 40px; }
+  .features__list { flex-direction: column; }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}
