@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР8 — SCSS: адаптивна сторінка новин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="back" aria-label="Навігація"><a href="../index.html">← До списку робіт</a> · ЛР8: стилі зібрано з SCSS (варіант 2: header#hero_container)</nav>
+
+  <header id="hero_container" aria-label="Головне зображення">
+    <div class="hero">
+      <div class="hero__shadow"></div>
+      <h1 class="hero__title"><a href="https://lpnu.ua/news/vitannia-rektorky-lvivskoi-politekhniky-z-rizdvom-khrystovym-i-novym-rokom-0">Вітання ректорки Львівської політехніки з Різдвом Христовим і Новим роком</a></h1>
+    </div>
+    <nav class="shortcuts" aria-label="Швидкі посилання">
+      <a class="shortcut" href="https://lpnu.ua/zymovyi-vstup-2027">
+        <img src="img/icon-info-circle.svg" alt="" width="21" height="21">
+        <span>Зимовий вступ</span>
+      </a>
+      <a class="shortcut" href="https://lpnu.ua/reflections">
+        <img src="img/icon-university.svg" alt="" width="21" height="21">
+        <span>З ректорського столу</span>
+      </a>
+      <a class="shortcut" href="https://lpnu.ua/politekhniky-dlia-peremohy">
+        <img src="img/icon-handshake.svg" alt="" width="21" height="21">
+        <span>Політехніки - для перемоги</span>
+      </a>
+      <a class="shortcut" href="https://lpnu.ua/knyha-pamiati">
+        <img src="img/icon-users.svg" alt="" width="21" height="21">
+        <span>Книга пам&#x27;яті</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <section class="news">
+      <h2 class="news__title"><a href="https://lpnu.ua/news">Новини університету</a></h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/naukovtsi-kafedry-mim-zdobuly-hrant-natsionalnoho-fondu-doslidzhen-ukrainy">
+            <div class="news-card__image">
+              <img src="img/news1.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 16:37</time>
+            </div>
+            <h3>Науковці кафедри МІМ здобули грант Національного фонду досліджень України</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/muzei-istorii-lvivskoi-politekhniky-prezentuie-kataloh-sofiia-albinovska-minkevych">
+            <div class="news-card__image">
+              <img src="img/news2.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 15:40</time>
+            </div>
+            <h3>Музей історії Львівської політехніки презентує каталог «Софія Альбіновська-Мінкевич»</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/dotsent-kafedry-eom-anatolii-ihnatovych-spiker-samitu-prohresylnykh-osvitian-2026">
+            <div class="news-card__image">
+              <img src="img/news3.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 14:27</time>
+            </div>
+            <h3>Доцент кафедри ЕОМ Анатолій Ігнатович — спікер Саміту прогресильних освітян 2026</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/lvivska-politekhnika-ta-viiskova-chastyna-a0284-uklaly-memorandum-pro-spivpratsiu-ta">
+            <div class="news-card__image">
+              <img src="img/news4.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 14:00</time>
+            </div>
+            <h3>Львівська політехніка та військова частина А0284 уклали меморандум про співпрацю та партнерство</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/events/onlain-podiia-vid-studenta-do-faundera-iak-zapochatkuvaty-vlasnu-spravu">
+            <div class="news-card__image">
+              <img src="img/news5.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 13:13</time>
+            </div>
+            <h3>Онлайн-подія «Від студента до фаундера: як започаткувати власну справу»</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/osvita-bez-kordoniv-ievropeiski-mozhlyvosti-dlia-studentiv-inzhenerii-prohramnoho">
+            <div class="news-card__image">
+              <img src="img/news6.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 12:43</time>
+            </div>
+            <h3>Освіта без кордонів: європейські можливості для студентів інженерії програмного забезпечення</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/starshoklasnyky-z-sumshchyny-oznaiomylysia-z-lvivskoiu-politekhnikoiu-ta-osoblyvostiamy-vstupu">
+            <div class="news-card__image">
+              <img src="img/news7.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 11:03</time>
+            </div>
+            <h3>Старшокласники з Сумщини ознайомилися з Львівською політехнікою та особливостями вступу 2027</h3>
+          </a>
+        </article>
+        <article class="news-card">
+          <a href="https://lpnu.ua/news/naukovets-kafedry-eom-pavlo-zamroz-proishov-stazhuvannia-u-frantsii">
+            <div class="news-card__image">
+              <img src="img/news8.jpg" width="720" height="405" alt="Заставка до новини">
+              <time>29 груд. 2026, 10:37</time>
+            </div>
+            <h3>Науковець кафедри ЕОМ Павло Замроз пройшов стажування у Франції</h3>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Навчальна копія фрагмента сторінки <a href="https://lpnu.ua/">lpnu.ua</a>; новини та зображення належать
+      Національному університету «Львівська політехніка». Іконки — Font Awesome Free (CC BY 4.0).</p>
+    <p>Верстка: Степан Федорик, група МТ-42, 2026.</p>
+  </footer>
+</body>
+</html>
