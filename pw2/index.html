@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -40,6 +41,30 @@
       </div>
     </section>
 
+    <section class="video" aria-labelledby="video-title">
+      <div class="container">
+        <h2 class="sr-only" id="video-title">Відео про магазин</h2>
+        <video class="video__player" controls preload="none" poster="assets/video-poster.jpg"
+               width="960" height="540">
+          <source src="assets/video.mp4" type="video/mp4">
+          Ваш браузер не підтримує тег video.
+        </video>
+      </div>
+    </section>
+
+    <section class="partners" aria-label="Партнери">
+      <div class="container">
+        <ul class="partners__list">
+          <li>ZooLife</li>
+          <li>КотоМаркет</li>
+          <li>DogCare</li>
+          <li>PetFood</li>
+          <li>ВетДім</li>
+          <li>Аква+</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="features" id="features">
       <div class="container">
         <h2 class="section-title">Чому обирають нас</h2>
@@ -68,6 +93,18 @@
       </div>
     </section>
 
+    <section class="testimonial" aria-labelledby="testimonial-title">
+      <div class="container testimonial__inner">
+        <img src="assets/avatar.svg" alt="" width="160" height="160">
+        <blockquote>
+          <h2 class="testimonial__title" id="testimonial-title">Відгук покупця</h2>
+          <p>«Купуємо тут корм уже два роки. Консультанти завжди підкажуть, а доставка
+            приходить того ж дня. Наш пес у захваті!»</p>
+          <footer>— Олена, власниця корги Бублика</footer>
+        </blockquote>
+      </div>
+    </section>
+
     <section class="about" id="about">
       <div class="container">
         <h2 class="section-title">Давайте поговоримо, гав!</h2>
@@ -84,10 +121,23 @@
         <img src="assets/logo.svg" alt="" width="28" height="20">
         <span>PETWORLD</span>
       </a>
+      <form class="newsletter" action="#" method="post">
+        <label for="news-email">Підпишіться на новини</label>
+        <div class="newsletter__row">
+          <input type="email" id="news-email" name="email" placeholder="Ваш email" required>
+          <button class="button button--blue" type="submit">Підписатися</button>
+        </div>
+        <p class="newsletter__status" id="news-status" role="status"></p>
+      </form>
       <ul class="footer__links">
         <li><a href="#features">Послуги</a></li>
         <li><a href="#about">Про нас</a></li>
         <li><a href="#">Політика конфіденційності</a></li>
+      </ul>
+      <ul class="footer__social">
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
       </ul>
       <p>© 2026 PetWorld. Навчальна верстка: Степан Федорик, МТ-42.</p>
     </div>

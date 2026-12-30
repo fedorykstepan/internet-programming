@@ -7,6 +7,12 @@ interest.addEventListener('input', () => {
   interestValue.textContent = interest.value;
 });
 
+// Після скидання форми ховаємо таблицю і повертаємо значення повзунка.
+form.addEventListener('reset', () => {
+  document.getElementById('result').hidden = true;
+  interestValue.textContent = interest.defaultValue;
+});
+
 form.addEventListener('submit', (event) => {
   // Сервера немає, тому дані не відправляються, а показуються під формою.
   event.preventDefault();
