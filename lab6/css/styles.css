@@ -1,0 +1,92 @@
+/* ЛР6. float, position, багатоколонковий макет, z-index */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #222;
+}
+
+/* Липка шапка: залишається вгорі під час прокручування */
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #4caf50;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+}
+.page-header h1 { margin: 0; font-size: 26px; }
+.page-header a { color: #fff; font-size: 13px; }
+
+.section { padding: 0 8px; margin-bottom: 20px; }
+.section h2 {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+  font-size: 18px;
+}
+
+/* Обтікання */
+.float-left { float: left; margin: 0 15px 10px 0; }
+.float-right { float: right; margin: 0 0 10px 15px; }
+.clearfix::after { content: ""; display: block; clear: both; }
+
+/* Багатоколонковий текст */
+.columns {
+  column-count: 4;
+  column-gap: 30px;
+  column-rule: 1px solid #ccc;
+}
+.columns p { margin-top: 0; }
+
+.btn {
+  background-color: #4caf50;
+  color: #fff;
+  border: 0;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.btn:hover { background-color: #388e3c; }
+.message { color: #2e7d32; font-weight: bold; }
+
+/* Модальне вікно поверх усіх елементів */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.overlay[hidden] { display: none; }
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 450px;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 4px;
+  text-align: center;
+}
+.modal-row { display: flex; gap: 5px; margin-top: 10px; }
+.modal-row input { flex: 1; padding: 5px; }
+.close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Адаптивність колонок */
+@media (max-width: 1024px) {
+  .columns { column-count: 2; }
+}
+@media (max-width: 600px) {
+  .columns { column-count: 1; }
+  .float-left, .float-right { float: none; display: block; margin: 0 auto 10px; }
+}
