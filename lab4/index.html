@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР4 — Анкета студента</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Анкета студента</h1>
+    <p><a href="../index.html">← До списку робіт</a></p>
+  </header>
+
+  <main>
+    <form id="student-form" action="#" method="post" enctype="multipart/form-data">
+      <section>
+        <h2>Особиста інформація</h2>
+        <fieldset>
+          <legend>Вкажіть свої дані</legend>
+          <p><label for="fullname">Повне ім'я:</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Введіть повне ім'я" required></p>
+          <p><label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Введіть email" required></p>
+          <p><label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" placeholder="Введіть пароль" minlength="6" autocomplete="new-password" required></p>
+          <p><label for="age">Вік:</label>
+            <input type="number" id="age" name="age" min="14" max="100"></p>
+          <p><label for="birth">Дата народження:</label>
+            <input type="date" id="birth" name="birth"></p>
+          <p>Стать:<br>
+            <input type="radio" id="g-male" name="gender" value="Чоловіча"><label for="g-male">Чоловіча</label><br>
+            <input type="radio" id="g-female" name="gender" value="Жіноча"><label for="g-female">Жіноча</label><br>
+            <input type="radio" id="g-other" name="gender" value="Інша"><label for="g-other">Інша</label></p>
+          <p>Знання мов:<br>
+            <input type="checkbox" id="l-en" name="languages" value="Англійська"><label for="l-en">Англійська</label><br>
+            <input type="checkbox" id="l-es" name="languages" value="Іспанська"><label for="l-es">Іспанська</label><br>
+            <input type="checkbox" id="l-fr" name="languages" value="Французька"><label for="l-fr">Французька</label></p>
+          <p><label for="country">Країна:</label>
+            <select id="country" name="country">
+              <option value="">Оберіть країну</option>
+              <option>Україна</option>
+              <option>Польща</option>
+              <option>Німеччина</option>
+              <option>Інша</option>
+            </select></p>
+        </fieldset>
+      </section>
+
+      <section>
+        <h2>Навчальні предмети</h2>
+        <fieldset>
+          <legend>Оберіть предмети</legend>
+          <p><label for="subjects">Предмети (утримуйте Ctrl для вибору кількох):</label><br>
+            <select id="subjects" name="subjects" multiple size="4">
+              <option>Математика</option>
+              <option>Комп'ютерні науки</option>
+              <option>Фізика</option>
+              <option>Хімія</option>
+              <option>Англійська мова</option>
+            </select></p>
+          <p><label for="interest">Інтерес до комп'ютерних наук:</label>
+            <input type="range" id="interest" name="interest" min="0" max="10" value="7">
+            <output id="interest-value" for="interest">7</output></p>
+        </fieldset>
+      </section>
+
+      <section>
+        <h2>Оцінка навичок</h2>
+        <fieldset>
+          <legend>Опишіть свої навички</legend>
+          <p><label for="skills">Опис навичок:</label><br>
+            <textarea id="skills" name="skills" rows="4" cols="50" placeholder="Перелічіть свої навички..."></textarea></p>
+          <p><label for="resume">Завантажте резюме:</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx"></p>
+          <p><label for="color">Улюблений колір:</label>
+            <input type="color" id="color" name="color" value="#1f3b63"></p>
+          <p><label for="study-time">Зручний час навчання:</label>
+            <input type="time" id="study-time" name="study_time"></p>
+          <p><input type="submit" value="Надіслати анкету"></p>
+        </fieldset>
+      </section>
+    </form>
+
+    <section id="result" hidden>
+      <h2>Отримані дані анкети</h2>
+      <table id="result-table"></table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Анкета студента — Степан Федорик. Усі права захищено.</p>
+  </footer>
+</body>
+</html>
